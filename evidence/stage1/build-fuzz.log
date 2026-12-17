@@ -1,0 +1,22 @@
+ninja: Entering directory `build/fuzz'
+[1/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[2/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[3/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[4/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[5/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[6/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[7/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[8/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[9/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[10/10] Linking CXX static library ggml/src/libggml-base.a
+ninja: Entering directory `build/fuzz'
+[1/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[2/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[3/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[4/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[5/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[6/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[7/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[8/10] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[9/10] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[10/10] Linking CXX static library ggml/src/libggml-base.a

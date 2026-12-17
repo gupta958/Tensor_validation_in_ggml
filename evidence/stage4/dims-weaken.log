@@ -1,0 +1,3 @@
+[main.overflow.2] line 17 arithmetic overflow on signed * in cur * ne[(signed long int)i]: FAILURE
+[main.overflow.3] line 22 arithmetic overflow on signed * in cur * ne[(signed long int)i]: FAILURE
+VERIFICATION FAILED

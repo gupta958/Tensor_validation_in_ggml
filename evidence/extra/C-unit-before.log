@@ -1,0 +1,17 @@
+# C unit test vs BEFORE (master, multiply-first): expect RESULT FAIL (RED)
+  FAIL q4_0                         got=4 want=576460752303423492
+  FAIL q4_0:row_size                got=4 want=576460752303423492
+  FAIL q4_1                         got=12 want=576460752303423500
+  FAIL q4_1:row_size                got=12 want=576460752303423500
+  FAIL q8_0                         got=26 want=576460752303423514
+  FAIL q8_0:row_size                got=26 want=576460752303423514
+  FAIL q6_K                         got=164 want=72057594037928100
+  FAIL q6_K:row_size                got=164 want=72057594037928100
+  FAIL iq1_s                        got=14 want=72057594037927950
+  FAIL iq1_s:row_size               got=14 want=72057594037927950
+  PASS f32                          ggml_nbytes=4096
+  PASS f32:row_size                 ggml_nbytes=4096
+  FAIL q8_0:nbytes_pad              got=32 want=576460752303423520
+  FAIL q4_0:strided_sentinel        got=18 want=18446744073709551615
+RESULT FAIL: 12 failure(s)
+exit=1

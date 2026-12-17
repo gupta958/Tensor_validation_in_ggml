@@ -1,0 +1,67 @@
+version: 1
+creator: klee
+pid: 85170
+cmd: klee/gguf_dims_weaken.bc
+
+
+positions: instr line
+event: Icov : CoveredInstructions
+event: Forks : Forks
+event: Ireal : InstructionRealTimes
+event: Itime : InstructionTimes
+event: I : Instructions
+event: UCdist : MinDistToUncovered
+event: Rtime : ResolveTime
+event: States : States
+event: Iuncov : UncoveredInstructions
+event: Q : Queries
+event: Qiv : QueriesInvalid
+event: Qv : QueriesValid
+event: Qtime : QueryTime
+events: Icov Forks Ireal Itime I UCdist Rtime States Iuncov Q Qiv Qv Qtime 
+ob=assembly.ll
+fl=slices/gguf_dims_slice.c
+fn=main
+14 8 1 0 0 0 1 0 0 0 0 0 0 0 0 
+15 8 1 0 0 0 1 0 0 0 0 0 0 0 0 
+16 8 1 0 0 0 1 0 0 0 0 0 0 0 0 
+17 8 1 0 0 0 1 0 0 0 0 0 0 0 0 
+18 8 1 0 0 0 1 0 0 0 0 0 0 0 0 
+19 8 1 0 0 0 1 0 0 0 0 1 0 0 0 
+22 10 1 0 0 0 1 0 0 0 0 2 0 0 0 
+23 11 1 0 0 0 1 0 0 0 0 2 0 0 0 
+24 12 1 0 0 0 1 0 0 0 0 1 0 0 0 
+25 12 1 0 0 0 1 0 0 0 0 0 0 0 0 
+26 8 1 0 0 0 1 0 0 0 0 1 0 0 0 
+27 8 1 0 0 0 1 0 0 0 0 0 0 0 0 
+28 12 1 0 0 0 1 0 0 0 0 0 0 0 0 
+29 12 1 1 0 0 1 0 0 0 0 1 2 0 3209 
+32 12 1 0 0 0 1 0 0 0 0 1 0 0 0 
+33 12 1 0 0 0 1 0 0 0 0 0 0 0 0 
+37 13 1 0 0 0 1 0 0 0 0 1 0 0 0 
+38 13 1 0 0 0 1 0 0 0 0 1 0 0 0 
+39 14 1 0 0 0 1 0 0 0 0 1 0 0 0 
+40 14 1 0 0 0 1 0 0 0 0 0 0 0 0 
+41 14 1 1 0 0 1 0 0 0 0 1 1 0 2913 
+44 16 1 0 0 0 1 0 0 0 0 1 0 0 0 
+45 16 1 0 0 0 1 0 0 0 0 1 0 0 0 
+46 16 1 0 0 0 1 0 0 0 0 0 0 0 0 
+47 16 1 0 0 0 1 0 0 0 0 0 0 0 0 
+48 16 1 1 0 0 1 0 0 0 0 1 1 0 49304 
+51 16 1 0 0 0 1 0 0 0 0 1 0 0 0 
+52 16 1 0 0 0 1 0 0 0 0 0 0 0 0 
+56 21 1 0 0 0 2 0 0 0 0 2 0 0 0 
+57 21 1 0 0 0 2 0 0 0 0 0 0 0 0 
+58 21 1 0 0 0 2 0 0 0 0 2 0 0 0 
+59 21 1 0 0 0 2 0 0 0 0 0 0 0 0 
+60 21 1 0 0 0 2 0 0 0 0 0 0 0 0 
+61 21 1 0 0 0 2 0 0 0 0 2 0 0 0 
+62 22 1 0 0 0 2 0 0 0 0 2 0 0 0 
+63 22 1 0 0 0 2 0 0 0 0 0 0 0 0 
+64 22 1 1 0 0 2 0 0 0 0 2 1 1 556363 
+67 22 1 0 0 0 1 0 0 0 0 1 0 0 0 
+68 22 0 0 0 0 0 0 0 0 0 0 0 0 0 
+71 23 1 0 0 0 2 0 0 0 0 2 0 0 0 
+72 23 1 0 0 0 2 0 0 0 0 0 0 0 0 
+75 24 1 0 0 0 4 0 0 0 0 4 0 0 0 
+76 24 1 0 0 0 4 0 0 0 0 4 1 0 1345 

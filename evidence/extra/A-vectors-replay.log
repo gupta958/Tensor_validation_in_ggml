@@ -1,0 +1,31 @@
+# A-vectors replay (Task 2 Step 3): crafted overflow GGUF on the real loader (pre-fix ggml_nbytes).
+# Each: loader ACCEPTS; ggml_nbytes == wrapped_bytes (A-oracle-vectors.csv); oracle == true_bytes; MISMATCH.
+# nb[1] holds the correct divide-first value, so the loader's stride math is safe while
+# ggml_nbytes/ggml_row_size wrap -- the internal inconsistency PR #33264 fixes.
+# (file paths shown as basenames; full paths are local scratch and intentionally omitted)
+
+--- vec_q4_0 ---
+vec_q4_0.gguf (352 bytes)
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=q4_0 offset=0 ggml_nbytes=4 ne=[1024819115206086208,1,1,1] nb=[18,576460752303423492,576460752303423492,576460752303423492] oracle=576460752303423492 row_size=4 MISMATCH
+
+--- vec_q4_1 ---
+vec_q4_1.gguf (352 bytes)
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=q4_1 offset=0 ggml_nbytes=12 ne=[922337203685477600,1,1,1] nb=[20,576460752303423500,576460752303423500,576460752303423500] oracle=576460752303423500 row_size=12 MISMATCH
+
+--- vec_q8_0 ---
+vec_q8_0.gguf (352 bytes)
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=q8_0 offset=0 ggml_nbytes=26 ne=[542551296285575072,1,1,1] nb=[34,576460752303423514,576460752303423514,576460752303423514] oracle=576460752303423514 row_size=26 MISMATCH
+
+--- vec_q6_K ---
+vec_q6_K.gguf (352 bytes)
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=q6_K offset=0 ggml_nbytes=164 ne=[87841638446236160,1,1,1] nb=[210,72057594037928100,72057594037928100,72057594037928100] oracle=72057594037928100 row_size=164 MISMATCH
+
+--- vec_iq1_s ---
+vec_iq1_s.gguf (352 bytes)
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=iq1_s offset=0 ggml_nbytes=14 ne=[368934881474191104,1,1,1] nb=[50,72057594037927950,72057594037927950,72057594037927950] oracle=72057594037927950 row_size=14 MISMATCH
+

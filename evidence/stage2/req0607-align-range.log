@@ -1,0 +1,3 @@
+REQ-06 pad no-wrap when guard passes       : PROVED (unsat)
+REQ-06 accumulate no-wrap when guard passes: PROVED (unsat)
+REQ-07 two-step range check == true bounds : PROVED equiv (unsat)

@@ -1,0 +1,21 @@
+# ninja log v6
+9	6398	1796530954661879403	ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o	5a106e29a70125d3
+9	3680	1796530954662119991	ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o	6057cdeb9659a3c0
+6	2086	1796530954659462143	ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o	2c0efd3a91ae7a29
+8	1363	1796530954661079386	ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o	d43f853824c36d98
+7	3748	1796530954660443831	ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o	8ff1db3460af874d
+7	734	1796530954659911111	ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o	ae45a3e1501c9fbc
+7	367	1796530954659726565	ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o	cb441294c7b40780
+7	1949	1796530954660176367	ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o	9791ccc7858bd618
+6398	7806	1796530961050917494	ggml/src/libggml-base.a	648976bd36641396
+9	201	1796530954661600688	ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o	e66bdc3312ff1014
+14	238	1796530980324598144	ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o	922e0d9705ec01ee
+13	401	1796530980323407744	ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o	f844c1e1715a67a1
+13	802	1796530980323656208	ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o	393b337a9e9616ad
+14	1657	1796530980324358348	ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o	4da035fcec868f8f
+13	2272	1796530980323909546	ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o	494a6d4d05e4a66e
+12	2394	1796530980323010819	ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o	8c7dc5170538d301
+14	4015	1796530980324996111	ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o	4a348ee6f1bd908
+14	4073	1796530980324116467	ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o	5093d24a3c018099
+14	6760	1796530980324789065	ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o	2c6b218301acaf0
+6760	6894	1796530987071017119	ggml/src/libggml-base.a	648976bd36641396

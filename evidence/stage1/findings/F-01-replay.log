@@ -1,0 +1,9 @@
+== H03_q4_1_wrap_to_zero.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 'a' type=q4_1 offset=0 ggml_nbytes=0
+== H03_q4_1_wrap_to_zero.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 'a' type=q4_1 offset=0 ggml_nbytes=0 ne=[4611686018427387904,1,1,1] nb=[20,2882303761517117440,2882303761517117440,2882303761517117440] oracle=2882303761517117440 row_size=0 MISMATCH
+== H03_q4_1_wrap_to_zero.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 'a' type=q4_1 offset=0 ggml_nbytes=0 ne=[4611686018427387904,1,1,1] nb=[20,2882303761517117440,2882303761517117440,2882303761517117440] oracle=2882303761517117440 row_size=0 MISMATCH

@@ -1,0 +1,4 @@
+# C loader test vs AFTER (#33264): expect REJECTED -> PASS
+gguf_init_from_reader: tensor data size 576460752303423520 exceeds remaining file size 64 bytes
+PASS: loader REJECTED the overflow tensor (correct, post-fix)
+exit=0

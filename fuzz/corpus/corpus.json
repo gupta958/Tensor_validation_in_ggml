@@ -1,0 +1,21 @@
+{
+ "D01_small_f32":        {"tensors":[{"name":"t","ne":[4,3],"type":0,"offset":0}],"data_len":64},
+ "D02_missing_dims":     {"tensors":[{"name":"t","ne":[8],"type":0,"offset":0,"n_dims":1}],"data_len":64},
+ "D03_neg_extent":       {"tensors":[{"name":"t","ne":[-1,2],"type":0,"offset":0}],"data_len":0},
+ "D04_zero_pos0":        {"tensors":[{"name":"t","ne":[0,4],"type":0,"offset":0}],"data_len":0},
+ "D05_zero_pos2":        {"tensors":[{"name":"t","ne":[4,4,0,4],"type":0,"offset":0}],"data_len":0},
+ "D06_all_ones":         {"tensors":[{"name":"t","ne":[1,1,1,1],"type":0,"offset":0}],"data_len":32},
+ "D07_prefix_int64max":  {"tensors":[{"name":"t","ne":[9223372036854775807],"type":0,"offset":0}],"data_len":0},
+ "D08_overflow_product": {"tensors":[{"name":"t","ne":[4611686018427387904,4],"type":0,"offset":0}],"data_len":0},
+ "D09_overflow_then_zero":{"tensors":[{"name":"t","ne":[9223372036854775807,2,0],"type":0,"offset":0}],"data_len":0},
+ "B01_block_indivisible":{"tensors":[{"name":"t","ne":[30],"type":2,"offset":0}],"data_len":0},
+ "B02_q4_0_valid_row":   {"tensors":[{"name":"t","ne":[256,4],"type":2,"offset":0}],"data_len":640},
+ "A01_custom_align64":   {"tensors":[{"name":"t","ne":[4,3],"type":0,"offset":0}],"alignment":64,"data_len":64},
+ "A02_align_zero":       {"tensors":[{"name":"t","ne":[4],"type":0,"offset":0}],"alignment":0,"pad":false,"data_len":16},
+ "A03_align_nonpow2":    {"tensors":[{"name":"t","ne":[4],"type":0,"offset":0}],"alignment":3,"pad":false,"data_len":16},
+ "A04_offset_mismatch":  {"tensors":[{"name":"a","ne":[4],"type":0,"offset":0},{"name":"b","ne":[4],"type":0,"offset":999}],"data_len":64},
+ "A05_accum_two":        {"tensors":[{"name":"a","ne":[8],"type":0,"offset":0},{"name":"b","ne":[8],"type":0,"offset":32}],"data_len":64},
+ "R01_payload_truncated":{"tensors":[{"name":"t","ne":[64],"type":0,"offset":0}],"data_len":16},
+ "R02_header_truncated": {"tensors":[{"name":"t","ne":[4],"type":0,"offset":0}],"data_len":0,"truncate":12},
+ "R03_exact_end":        {"tensors":[{"name":"t","ne":[8],"type":0,"offset":0}],"data_len":32}
+}

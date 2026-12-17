@@ -1,0 +1,38 @@
+case_id,req,source_loc,shape/type,expected,tool,observed,evidence
+S01_f32_small,REQ-05,ggml.c:ggml_nbytes,"f32 [4,3]",accept nbytes=48,replay,accept nbytes=48 oracle MATCH,findings/../replay
+S02_q4_0_small,REQ-05,ggml.c:ggml_nbytes,"q4_0 [64,2]",accept nbytes=72,replay,accept nbytes=72 oracle MATCH,replay
+H02_f32_empty,REQ-04,gguf.cpp:705 ggml.c:nbytes,"f32 [2^62,1,0]",accept nbytes=0 (zero dim),replay,accept nbytes=0 oracle MATCH,replay
+F-01/H03_q4_1_wrap,REQ-05,"ggml.c:ggml_nbytes; gguf.cpp:749,805","q4_1 [2^62]",nbytes consistent w/ shape,replay+oracle,accept nbytes=0 true=2.88e18 MISMATCH,findings/F-01.md
+D02_missing_dims,REQ-02,gguf.cpp:686,"f32 ne0 only",accept ne=[8,1,1,1],replay,accept MATCH,corpus-replay.log
+D03_neg_extent,REQ-02,gguf.cpp:692,"f32 [-1,2]",reject,replay,reject "< 0",corpus-replay.log
+D04_zero_pos0,REQ-04,gguf.cpp:705,"f32 [0,4]",accept nbytes=0,replay,accept MATCH,corpus-replay.log
+D05_zero_pos2,REQ-04,gguf.cpp:705,"f32 [4,4,0,4]",accept nbytes=0,replay,accept MATCH,corpus-replay.log
+D07_prefix_int64max,REQ-05,gguf.cpp:749,"f32 [INT64_MAX]",reject byte-size,replay,reject >SIZE_MAX,corpus-replay.log
+D08_overflow_product,REQ-03,gguf.cpp:706,"f32 [2^62,4]",reject dim overflow,replay,reject >=INT64_MAX,corpus-replay.log
+D09_overflow_then_zero,REQ-04,gguf.cpp:706,"f32 [INT64_MAX,2,0]",reject before zero,replay,reject (zero does not rescue),corpus-replay.log
+B01_block_indivisible,REQ-05,gguf.cpp:740,"q4_0 [30]",reject block,replay,reject not-multiple,corpus-replay.log
+A02_align_zero,REQ-06,gguf.cpp:632,"align=0",reject,replay,reject not-pow2,corpus-replay.log
+A03_align_nonpow2,REQ-06,gguf.cpp:632,"align=3",reject,replay,reject not-pow2,corpus-replay.log
+A04_offset_mismatch,REQ-06,gguf.cpp:795,"offset=999",reject,replay,reject expected 32,corpus-replay.log
+A05_accum_two,REQ-06,gguf.cpp:811,"two f32",accept accumulate,replay,accept MATCH,corpus-replay.log
+R01_payload_truncated,REQ-07,gguf.cpp:read-blob,"f32 [64] short data",meta/noalloc accept alloc reject,replay,as expected,corpus-replay.log
+R02_header_truncated,REQ-07,gguf.cpp:header,"truncate 12B",reject,replay,reject header,corpus-replay.log
+R03_exact_end,REQ-07,gguf.cpp:read-blob,"f32 [8] exact",accept,replay,accept MATCH,corpus-replay.log
+F-02-tensor-type,REQ-02,gguf.cpp:730,"malformed type byte",reject cleanly,AFL+UBSan,UBSan invalid-enum load (fixed upstream),findings/F-02.md
+F-02-kv-type,REQ-02,gguf.cpp:584,"malformed kv type",reject cleanly,AFL+UBSan,UBSan invalid-enum load (fixed upstream),findings/F-02.md
+F-03-alloc-abort,REQ-08,ggml.c:1644,"huge representable size",graceful error,AFL+ASan,GGML_ASSERT abort (robustness),findings/F-03.md
+Z3-REQ05-L1,REQ-05,"ggml.c ggml_nbytes; gguf.cpp:749","q4_1/q8_0/q6_K symbolic ne0",multiply-first may wrap,Z3,SAT witness ne0=2^62 replayed MISMATCH,stage2/req05-bytesize.log
+Z3-REQ05-L2,REQ-05,"gguf.cpp:749 guard","divide-first under guard",never wraps,Z3,PROVED unsat (3 types),stage2/req05-bytesize.log
+Z3-REQ06-pad,REQ-06,gguf.cpp:805 GGML_PAD,"symbolic nbytes/align",pad no wrap when accepted,Z3,PROVED unsat,stage2/req0607-align-range.log
+Z3-REQ06-accum,REQ-06,gguf.cpp:812,"symbolic size/padded",accumulate no wrap,Z3,PROVED unsat,stage2/req0607-align-range.log
+Z3-REQ07-range,REQ-07,gguf.cpp buffer cb,"symbolic off/len/size",2-step==true bounds,Z3,PROVED equiv unsat,stage2/req0607-align-range.log
+Z3-REQ03-sound,REQ-03,gguf.cpp:706,"symbolic cur,ne int64",pass=>no overflow,Z3-Int,PROVED unsat,stage2/req0304-dims.log
+Z3-REQ03-tight,REQ-03,gguf.cpp:706,"symbolic cur,ne int64",reject=>would overflow,Z3-Int,PROVED unsat,stage2/req0304-dims.log
+Z3-REQ04-order,REQ-04,gguf.cpp:703-712,"overflow prefix + later zero",reject at overflow step,Z3-Int,WITNESS sat (+ D09 replay),stage2/req0304-dims.log
+KLEE-REQ05-ce,REQ-05,slices/gguf_bytesize_slice.c:39,q8_0 ne0=2452078055842121728,impl==oracle,KLEE+replay,ASSERTION FAIL replayed MISMATCH,stage3/STAGE3-SUMMARY.md
+KLEE-REQ0304-faithful,REQ-03,slices/gguf_dims_slice.c:22,"sym ne0,ne1",product<=INT64_MAX,KLEE,TIMEOUT incomplete carried by Z3,stage3/dims-verdicts.txt
+KLEE-REQ09-control,REQ-09,slices/gguf_dims_slice.c:22 WEAKEN,weakened guard,harness detects violation,KLEE,ASSERTION FAIL control passes,stage3/dims-verdicts.txt
+CBMC-REQ05-overflow,REQ-05,cbmc/bytesize_harness.c:19,nondet type/ne0,no unsigned mul overflow,CBMC,FAILURE multiply-first (SUCCESS divide-first),stage4/STAGE4-SUMMARY.md
+CBMC-REQ05-assert,REQ-05,cbmc/bytesize_harness.c:21,iq1_s ne0=379114819830447872,impl==oracle,CBMC+replay,FAILURE replayed MISMATCH,stage4/CBMC_bytesize_ce.gguf
+CBMC-REQ09-control,REQ-09,cbmc/dims_harness.c:17 WEAKEN,weakened guard,detect overflow,CBMC,VERIFICATION FAILED (control passes),stage4/dims-weaken.log
+CBMC-REQ03-faithful,REQ-03,cbmc/dims_harness.c faithful,nondet ne[],cur*=ne[i] representable,CBMC,INCOMPLETE (solver nonterm; carried by stage2 Z3),stage4/dims-faithful.log

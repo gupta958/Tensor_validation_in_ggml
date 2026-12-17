@@ -1,0 +1,5 @@
+nb1              = 648518346341351424
+ne0*nb0 (wrapped)= 2305843009213693952   [true ne0*nb0 = 2^60*18 = 20752587082923245568, SIZE_MAX=18446744073709551615]
+impl ggml_nbytes = 72057594037927936
+oracle (128-bit) = 648518346341351424  (true byte size, fits in size_t)
+loader guard: nelements/blck = 36028797018963968  vs  SIZE_MAX/ts = 1024819115206086200  -> ACCEPT

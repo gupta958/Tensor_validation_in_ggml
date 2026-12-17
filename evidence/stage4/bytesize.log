@@ -1,0 +1,20 @@
+SAT checker: instance is UNSATISFIABLE
+** Results:
+cbmc/bytesize_harness.c function main
+[main.array_bounds.1] line 12 array 'TSIZE' lower bound in TSIZE[(signed long int)type]: SUCCESS
+[main.array_bounds.2] line 12 array 'TSIZE' upper bound in TSIZE[(signed long int)type]: SUCCESS
+[main.array_bounds.3] line 12 array 'BLCK' lower bound in BLCK[(signed long int)type]: SUCCESS
+[main.array_bounds.4] line 12 array 'BLCK' upper bound in BLCK[(signed long int)type]: SUCCESS
+[main.division-by-zero.1] line 15 division by zero in ne0 % blck: SUCCESS
+[main.overflow.1] line 15 result of signed mod is not representable in ne0 % blck: SUCCESS
+[main.overflow.2] line 16 arithmetic overflow on signed to unsigned type conversion in (uint64_t)ne0: SUCCESS
+[main.division-by-zero.2] line 17 division by zero in nelem / (uint64_t)blck: SUCCESS
+[main.division-by-zero.3] line 17 division by zero in (uint64_t)18446744073709551615ull / ts: SUCCESS
+[main.overflow.3] line 17 arithmetic overflow on signed to unsigned type conversion in (uint64_t)blck: SUCCESS
+[main.division-by-zero.4] line 19 division by zero in ((uint64_t)ne0 * nb0) / (uint64_t)blck: SUCCESS
+[main.overflow.4] line 19 arithmetic overflow on unsigned * in (uint64_t)ne0 * nb0: FAILURE
+[main.division-by-zero.5] line 20 division by zero in (uint64_t)ne0 / (uint64_t)blck: SUCCESS
+[main.overflow.5] line 20 arithmetic overflow on unsigned * in (unsigned __int128)((uint64_t)ne0 / (uint64_t)blck) * (unsigned __int128)ts: SUCCESS
+[main.assertion.1] line 21 F-01: ggml_nbytes equals exact byte-size oracle: FAILURE
+** 2 of 15 failed (2 iterations)
+VERIFICATION FAILED

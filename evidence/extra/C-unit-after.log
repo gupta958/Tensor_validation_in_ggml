@@ -1,0 +1,17 @@
+# C unit test vs AFTER (#33264): expect RESULT PASS (GREEN)
+  PASS q4_0                         ggml_nbytes=576460752303423492
+  PASS q4_0:row_size                ggml_nbytes=576460752303423492
+  PASS q4_1                         ggml_nbytes=576460752303423500
+  PASS q4_1:row_size                ggml_nbytes=576460752303423500
+  PASS q8_0                         ggml_nbytes=576460752303423514
+  PASS q8_0:row_size                ggml_nbytes=576460752303423514
+  PASS q6_K                         ggml_nbytes=72057594037928100
+  PASS q6_K:row_size                ggml_nbytes=72057594037928100
+  PASS iq1_s                        ggml_nbytes=72057594037927950
+  PASS iq1_s:row_size               ggml_nbytes=72057594037927950
+  PASS f32                          ggml_nbytes=4096
+  PASS f32:row_size                 ggml_nbytes=4096
+  PASS q8_0:nbytes_pad              ggml_nbytes=576460752303423520
+  PASS q4_0:strided_sentinel        ggml_nbytes=18446744073709551615
+RESULT PASS: 0 failure(s)
+exit=0

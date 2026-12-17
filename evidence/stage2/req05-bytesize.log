@@ -1,0 +1,21 @@
+[q4_1 blck=32 ts=20]
+  L1 multiply-first-can-wrap : sat
+     witness ne0 = 9223372036854773728  (=2^62 if power of two)
+     true ne0*ts = 184467440737095474560  >= 2^64 (18446744073709551616) -> wraps
+     ggml_nbytes (wrapped/blck) = 576460752303422188
+     oracle (ne0/blck*ts)       = 5764607523034233580
+  L2 divide-first-never-wraps: PROVED (unsat)
+[q8_0 blck=32 ts=34]
+  L1 multiply-first-can-wrap : sat
+     witness ne0 = 9223090561878065120  (=2^62 if power of two)
+     true ne0*ts = 313585079103854214080  >= 2^64 (18446744073709551616) -> wraps
+     ggml_nbytes (wrapped/blck) = 576161685140668382
+     oracle (ne0/blck*ts)       = 9799533721995444190
+  L2 divide-first-never-wraps: PROVED (unsat)
+[q6_K blck=256 ts=210]
+  L1 multiply-first-can-wrap : sat
+     witness ne0 = 5799604657450010880  (=2^62 if power of two)
+     true ne0*ts = 1217916978064502284800  >= 2^64 (18446744073709551616) -> wraps
+     ggml_nbytes (wrapped/blck) = 1686989061218274
+     oracle (ne0/blck*ts)       = 4757488195564462050
+  L2 divide-first-never-wraps: PROVED (unsat)

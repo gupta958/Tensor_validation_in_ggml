@@ -1,0 +1,66 @@
+diff --git a/ggml/src/ggml.c b/ggml/src/ggml.c
+index 7da6637bdef6..b2e59050f5cc 100644
+--- a/ggml/src/ggml.c
++++ b/ggml/src/ggml.c
+@@ -1332,7 +1332,12 @@ size_t ggml_nbytes(const struct ggml_tensor * tensor) {
+         }
+     }
+     else {
+-        nbytes = tensor->ne[0]*tensor->nb[0]/blck_size;
++        // divide before multiplying: ne[0]*nb[0] can overflow size_t
++        const size_t nblocks = (size_t) tensor->ne[0]/blck_size;
++        if (tensor->nb[0] != 0 && nblocks > SIZE_MAX/tensor->nb[0]) {
++            return SIZE_MAX;
++        }
++        nbytes = nblocks*tensor->nb[0] + (size_t) (tensor->ne[0] % (int64_t) blck_size)*tensor->nb[0]/blck_size;
+         for (int i = 1; i < GGML_MAX_DIMS; ++i) {
+             nbytes += (tensor->ne[i] - 1)*tensor->nb[i];
+         }
+@@ -1361,7 +1366,14 @@ size_t ggml_row_size(enum ggml_type type, int64_t ne) {
+     assert(type >= 0);
+     assert(type < GGML_TYPE_COUNT);
+     assert(ne % ggml_blck_size(type) == 0);
+-    return ggml_type_size(type)*ne/ggml_blck_size(type);
++    const size_t type_size = ggml_type_size(type);
++    const size_t blck_size = (size_t) ggml_blck_size(type);
++    const size_t nblocks = (size_t) ne/blck_size;
++    // divide before multiplying: type_size*ne can overflow size_t
++    if (type_size != 0 && nblocks > SIZE_MAX/type_size) {
++        return SIZE_MAX;
++    }
++    return nblocks*type_size + (size_t) (ne % ggml_blck_size(type))*type_size/blck_size;
+ }
+ 
+ const char * ggml_type_name(enum ggml_type type) {
+diff --git a/ggml/src/gguf.cpp b/ggml/src/gguf.cpp
+index 1a57b608e972..be6f8b065c5f 100644
+--- a/ggml/src/gguf.cpp
++++ b/ggml/src/gguf.cpp
+@@ -355,6 +355,11 @@ struct gguf_reader {
+         return start_offset;
+     }
+ 
++    // bytes left to read from the current position
++    uint64_t remain() const {
++        return nbytes_remain;
++    }
++
+     bool seek(uint64_t absolute_offset) const {
+         const uint64_t end_offset = uint64_t(data_offset) + nbytes_remain;
+         if (absolute_offset > end_offset) {
+@@ -825,6 +830,15 @@ static struct gguf_context * gguf_init_from_reader(const struct gguf_reader & gr
+ 
+             mem_size = overhead;
+         } else {
++            // the file must hold the whole data section, fail here instead of
++            // trying to allocate a buffer the file cannot fill
++            if (ctx->size > gr.remain()) {
++                GGML_LOG_ERROR("%s: tensor data size %zu exceeds remaining file size %" PRIu64 " bytes\n",
++                    __func__, ctx->size, gr.remain());
++                gguf_free(ctx);
++                return nullptr;
++            }
++
+             if ((n_tensors + 1) != 0 && SIZE_MAX / (n_tensors + 1) < ggml_tensor_overhead()) {
+                 GGML_LOG_ERROR("%s: memory size overflow while allocating ggml context\n", __func__);
+                 gguf_free(ctx);

@@ -1,0 +1,186 @@
+== A01_custom_align64.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=128 alignment=64
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=48
+== A01_custom_align64.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=128 alignment=64
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=48 ne=[4,3,1,1] nb=[4,16,48,48] oracle=48 row_size=16 MATCH
+== A01_custom_align64.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=128 alignment=64
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=48 ne=[4,3,1,1] nb=[4,16,48,48] oracle=48 row_size=16 MATCH
+== A02_align_zero.gguf mode=meta exit=0
+  [metadata-only] REJECTED
+== A02_align_zero.gguf mode=noalloc exit=0
+  [no_alloc ctx] REJECTED
+== A02_align_zero.gguf mode=alloc exit=0
+  [alloc+data] REJECTED
+== A03_align_nonpow2.gguf mode=meta exit=0
+  [metadata-only] REJECTED
+== A03_align_nonpow2.gguf mode=noalloc exit=0
+  [no_alloc ctx] REJECTED
+== A03_align_nonpow2.gguf mode=alloc exit=0
+  [alloc+data] REJECTED
+== A04_offset_mismatch.gguf mode=meta exit=0
+gguf_init_from_reader: tensor 'b' has offset 999, expected 32
+gguf_init_from_reader: failed to read tensor data
+  [metadata-only] REJECTED
+== A04_offset_mismatch.gguf mode=noalloc exit=0
+gguf_init_from_reader: tensor 'b' has offset 999, expected 32
+gguf_init_from_reader: failed to read tensor data
+  [no_alloc ctx] REJECTED
+== A04_offset_mismatch.gguf mode=alloc exit=0
+gguf_init_from_reader: tensor 'b' has offset 999, expected 32
+gguf_init_from_reader: failed to read tensor data
+  [alloc+data] REJECTED
+== A05_accum_two.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=2 data_offset=96 alignment=32
+    tensor 0 'a' type=f32 offset=0 ggml_nbytes=32
+    tensor 1 'b' type=f32 offset=32 ggml_nbytes=32
+== A05_accum_two.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=2 data_offset=96 alignment=32
+    tensor 0 'a' type=f32 offset=0 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH
+    tensor 1 'b' type=f32 offset=32 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH
+== A05_accum_two.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=2 data_offset=96 alignment=32
+    tensor 0 'a' type=f32 offset=0 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH
+    tensor 1 'b' type=f32 offset=32 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH
+== B01_block_indivisible.gguf mode=meta exit=0
+gguf_init_from_reader: tensor 't' of type 2 (q4_0) has 30 elements per row, not a multiple of block size (32)
+gguf_init_from_reader: failed to read tensor info
+  [metadata-only] REJECTED
+== B01_block_indivisible.gguf mode=noalloc exit=0
+gguf_init_from_reader: tensor 't' of type 2 (q4_0) has 30 elements per row, not a multiple of block size (32)
+gguf_init_from_reader: failed to read tensor info
+  [no_alloc ctx] REJECTED
+== B01_block_indivisible.gguf mode=alloc exit=0
+gguf_init_from_reader: tensor 't' of type 2 (q4_0) has 30 elements per row, not a multiple of block size (32)
+gguf_init_from_reader: failed to read tensor info
+  [alloc+data] REJECTED
+== B02_q4_0_valid_row.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=q4_0 offset=0 ggml_nbytes=576
+== B02_q4_0_valid_row.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=q4_0 offset=0 ggml_nbytes=576 ne=[256,4,1,1] nb=[18,144,576,576] oracle=576 row_size=144 MATCH
+== B02_q4_0_valid_row.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=q4_0 offset=0 ggml_nbytes=576 ne=[256,4,1,1] nb=[18,144,576,576] oracle=576 row_size=144 MATCH
+== D01_small_f32.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=48
+== D01_small_f32.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=48 ne=[4,3,1,1] nb=[4,16,48,48] oracle=48 row_size=16 MATCH
+== D01_small_f32.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=48 ne=[4,3,1,1] nb=[4,16,48,48] oracle=48 row_size=16 MATCH
+== D02_missing_dims.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=32
+== D02_missing_dims.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH
+== D02_missing_dims.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH
+== D03_neg_extent.gguf mode=meta exit=0
+gguf_init_from_reader: tensor 't' dimension 0 has invalid number of elements: -1 < 0
+gguf_init_from_reader: failed to read tensor info
+  [metadata-only] REJECTED
+== D03_neg_extent.gguf mode=noalloc exit=0
+gguf_init_from_reader: tensor 't' dimension 0 has invalid number of elements: -1 < 0
+gguf_init_from_reader: failed to read tensor info
+  [no_alloc ctx] REJECTED
+== D03_neg_extent.gguf mode=alloc exit=0
+gguf_init_from_reader: tensor 't' dimension 0 has invalid number of elements: -1 < 0
+gguf_init_from_reader: failed to read tensor info
+  [alloc+data] REJECTED
+== D04_zero_pos0.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=0
+== D04_zero_pos0.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=0 ne=[0,4,1,1] nb=[4,0,0,0] oracle=0 row_size=0 MATCH
+== D04_zero_pos0.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=0 ne=[0,4,1,1] nb=[4,0,0,0] oracle=0 row_size=0 MATCH
+== D05_zero_pos2.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=0
+== D05_zero_pos2.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=0 ne=[4,4,0,4] nb=[4,16,64,0] oracle=0 row_size=16 MATCH
+== D05_zero_pos2.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=0 ne=[4,4,0,4] nb=[4,16,64,0] oracle=0 row_size=16 MATCH
+== D06_all_ones.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=4
+== D06_all_ones.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=4 ne=[1,1,1,1] nb=[4,4,4,4] oracle=4 row_size=4 MATCH
+== D06_all_ones.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=96 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=4 ne=[1,1,1,1] nb=[4,4,4,4] oracle=4 row_size=4 MATCH
+== D07_prefix_int64max.gguf mode=meta exit=0
+gguf_init_from_reader: tensor 't' with shape (9223372036854775807, 1, 1, 1) has a size in bytes > 18446744073709551615
+gguf_init_from_reader: failed to read tensor info
+  [metadata-only] REJECTED
+== D07_prefix_int64max.gguf mode=noalloc exit=0
+gguf_init_from_reader: tensor 't' with shape (9223372036854775807, 1, 1, 1) has a size in bytes > 18446744073709551615
+gguf_init_from_reader: failed to read tensor info
+  [no_alloc ctx] REJECTED
+== D07_prefix_int64max.gguf mode=alloc exit=0
+gguf_init_from_reader: tensor 't' with shape (9223372036854775807, 1, 1, 1) has a size in bytes > 18446744073709551615
+gguf_init_from_reader: failed to read tensor info
+  [alloc+data] REJECTED
+== D08_overflow_product.gguf mode=meta exit=0
+gguf_init_from_reader: incorrect shape for a tensor 't' may cause overflow errors: (4611686018427387904, 4, 1, 1) is >= INT64_MAX (9223372036854775807)
+gguf_init_from_reader: failed to read tensor info
+  [metadata-only] REJECTED
+== D08_overflow_product.gguf mode=noalloc exit=0
+gguf_init_from_reader: incorrect shape for a tensor 't' may cause overflow errors: (4611686018427387904, 4, 1, 1) is >= INT64_MAX (9223372036854775807)
+gguf_init_from_reader: failed to read tensor info
+  [no_alloc ctx] REJECTED
+== D08_overflow_product.gguf mode=alloc exit=0
+gguf_init_from_reader: incorrect shape for a tensor 't' may cause overflow errors: (4611686018427387904, 4, 1, 1) is >= INT64_MAX (9223372036854775807)
+gguf_init_from_reader: failed to read tensor info
+  [alloc+data] REJECTED
+== D09_overflow_then_zero.gguf mode=meta exit=0
+gguf_init_from_reader: incorrect shape for a tensor 't' may cause overflow errors: (9223372036854775807, 2, 0, 1) is >= INT64_MAX (9223372036854775807)
+gguf_init_from_reader: failed to read tensor info
+  [metadata-only] REJECTED
+== D09_overflow_then_zero.gguf mode=noalloc exit=0
+gguf_init_from_reader: incorrect shape for a tensor 't' may cause overflow errors: (9223372036854775807, 2, 0, 1) is >= INT64_MAX (9223372036854775807)
+gguf_init_from_reader: failed to read tensor info
+  [no_alloc ctx] REJECTED
+== D09_overflow_then_zero.gguf mode=alloc exit=0
+gguf_init_from_reader: incorrect shape for a tensor 't' may cause overflow errors: (9223372036854775807, 2, 0, 1) is >= INT64_MAX (9223372036854775807)
+gguf_init_from_reader: failed to read tensor info
+  [alloc+data] REJECTED
+== R01_payload_truncated.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=256
+== R01_payload_truncated.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=256 ne=[64,1,1,1] nb=[4,256,256,256] oracle=256 row_size=256 MATCH
+== R01_payload_truncated.gguf mode=alloc exit=0
+gguf_init_from_reader: failed to read tensor data binary blob
+  [alloc+data] REJECTED
+== R02_header_truncated.gguf mode=meta exit=0
+gguf_init_from_reader: failed to read header
+  [metadata-only] REJECTED
+== R02_header_truncated.gguf mode=noalloc exit=0
+gguf_init_from_reader: failed to read header
+  [no_alloc ctx] REJECTED
+== R02_header_truncated.gguf mode=alloc exit=0
+gguf_init_from_reader: failed to read header
+  [alloc+data] REJECTED
+== R03_exact_end.gguf mode=meta exit=0
+  [metadata-only] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=32
+== R03_exact_end.gguf mode=noalloc exit=0
+  [no_alloc ctx] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH
+== R03_exact_end.gguf mode=alloc exit=0
+  [alloc+data] ACCEPTED n_tensors=1 data_offset=64 alignment=32
+    tensor 0 't' type=f32 offset=0 ggml_nbytes=32 ne=[8,1,1,1] nb=[4,32,32,32] oracle=32 row_size=32 MATCH

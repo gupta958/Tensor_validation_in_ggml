@@ -1,0 +1,6 @@
+{
+ "S01_f32_small":        {"tensors":[{"name":"a","ne":[4,3],"type":0,"offset":0}], "data_len":64},
+ "S02_q4_0_small":       {"tensors":[{"name":"a","ne":[64,2],"type":2,"offset":0}], "data_len":96},
+ "H01_q4_0_ne0_wrap":    {"tensors":[{"name":"a","ne":[1152921504606846976],"type":2,"offset":0}], "data_len":0},
+ "H02_f32_empty_bigstr": {"tensors":[{"name":"a","ne":[4611686018427387904,1,0],"type":0,"offset":0}], "data_len":0}
+}

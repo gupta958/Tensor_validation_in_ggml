@@ -1,0 +1,1156 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake:205 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Darwin - 25.6.0 - arm64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /opt/homebrew/bin/afl-clang-fast 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is Clang, found in:
+        /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/3.31.2/CompilerIdC/a.out
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /opt/homebrew/bin/afl-clang-fast++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is Clang, found in:
+        /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/3.31.2/CompilerIdCXX/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_0e898
+        [1/2] /opt/homebrew/bin/afl-clang-fast   -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6   -v -Wl,-v -MD -MT CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c
+        Homebrew clang version 23.1.5
+        Target: arm64-apple-darwin25.6.0
+        Thread model: posix
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+        Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang
+        User configuration file directory: /Users/myangupta/.config/clang
+         (in-process)
+         "/opt/homebrew/Cellar/llvm/23.1.5_1/bin/clang-23" -cc1 -triple arm64-apple-macosx26.6.0 -O3 -Wundef-prefix=TARGET_OS_ -Werror=undef-prefix -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf-no-reserve -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fobjc-msgsend-class-selector-stubs -target-sdk-version=27.2 -fdepfile-entry=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json -fcompatibility-qualified-id-block-type-checking -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.4a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -tune-cpu apple-m5 -gkey-instructions -debug-info-kind=standalone -dwarf-version=5 -debugger-tuning=lldb -gsimple-template-names=simple -debug-forward-template-params -fdebug-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB -target-linker-version 27106.1 -v -fcoverage-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB -resource-dir /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23 -dependency-file CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -D __AFL_COMPILER=1 -D FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION=1 -D "__AFL_COVERAGE()=int __afl_selective_coverage __attribute__ ((weak)) = 1;void __afl_coverage_discard();void __afl_coverage_skip();void __afl_coverage_on();void __afl_coverage_off();" -D "__AFL_COVERAGE_START_OFF()=int __afl_selective_coverage_start_off = 1;" -D __AFL_COVERAGE_ON()=__afl_coverage_on() -D __AFL_COVERAGE_OFF()=__afl_coverage_off() -D __AFL_COVERAGE_DISCARD()=__afl_coverage_discard() -D __AFL_COVERAGE_SKIP()=__afl_coverage_skip() -D __AFL_HAVE_MANUAL_CONTROL=1 -D "__AFL_FUZZ_INIT()=int __afl_sharedmem_fuzzing = 1;extern __attribute__((visibility(\\"default\\"))) unsigned int *__afl_fuzz_len;extern __attribute__((visibility(\\"default\\"))) unsigned char *__afl_fuzz_ptr;unsigned char __afl_fuzz_alt[1048576];unsigned char *__afl_fuzz_alt_ptr = __afl_fuzz_alt;" -D "__AFL_FUZZ_TESTCASE_BUF=(__afl_fuzz_ptr ? __afl_fuzz_ptr : __afl_fuzz_alt_ptr)" -D "__AFL_FUZZ_TESTCASE_LEN=(__afl_fuzz_ptr ? *__afl_fuzz_len : (*__afl_fuzz_len = read(0, __afl_fuzz_alt_ptr, 1048576)) == 0xffffffff ? 0 : *__afl_fuzz_len)" -D "__AFL_LOOP(_A)=({ static volatile const char *_B __attribute__((used,unused));  _B = (const char*)\\"##SIG_AFL_PERSISTENT##\\"; extern __attribute__((visibility(\\"default\\"))) int __afl_connected;__attribute__((visibility(\\"default\\"))) int _L(unsigned int) __asm__(\\"___afl_persistent_loop\\"); _L(__afl_connected ? _A : 1); })" -D "__AFL_INIT()=do { static volatile const char *_A __attribute__((used,unused));  _A = (const char*)\\"##SIG_AFL_DEFER_FORKSRV##\\"; __attribute__((visibility(\\"default\\"))) void _I(void) __asm__(\\"___afl_manual_init\\"); _I(); } while (0)" -internal-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include -internal-isystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include -internal-externc-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks -Wno-unused-command-line-argument -ferror-limit 19 -funroll-loops -stack-protector 1 -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fmax-type-align=16 -vectorize-loops -vectorize-slp -fpass-plugin=/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/SanitizerCoveragePCGUARD.so -fdwarf2-cfi-asm -o CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -x c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c
+        clang -cc1 version 23.1.5 based upon LLVM 23.1.5 default target arm64-apple-darwin25.6.0
+        ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include"
+        ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include
+         /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include
+         /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks (framework directory)
+         /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks (framework directory)
+        End of search list.
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -v -Wl,-v CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -o cmTC_0e898   && :
+        Homebrew clang version 23.1.5
+        Target: arm64-apple-darwin25.6.0
+        Thread model: posix
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+        Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang
+        User configuration file directory: /Users/myangupta/.config/clang
+         "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_0e898 -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a
+        @(#)PROGRAM:ld PROJECT:ld-27106.1
+        BUILD 19:06:34 Oct 19 2026
+        configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+        LTO support using: LLVM version 23.1.5 (static support for 30, runtime is 30)
+        TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+        Library search paths:
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift
+        Framework search paths:
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:113 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Effective list of requested architectures (possibly empty)  : ""
+      Effective list of architectures found in the ABI info binary: "arm64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include]
+          add: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+        end of search list found
+        collapse include dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include] ==> [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include]
+        collapse include dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+        implicit include dirs: [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB']
+        ignore line: []
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_0e898]
+        ignore line: [[1/2] /opt/homebrew/bin/afl-clang-fast   -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6   -v -Wl -v -MD -MT CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -MF CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o.d -o CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [Homebrew clang version 23.1.5]
+        ignore line: [Target: arm64-apple-darwin25.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin]
+        ignore line: [Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang]
+        ignore line: [User configuration file directory: /Users/myangupta/.config/clang]
+        ignore line: [ (in-process)]
+        ignore line: [ "/opt/homebrew/Cellar/llvm/23.1.5_1/bin/clang-23" -cc1 -triple arm64-apple-macosx26.6.0 -O3 -Wundef-prefix=TARGET_OS_ -Werror=undef-prefix -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf-no-reserve -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fobjc-msgsend-class-selector-stubs -target-sdk-version=27.2 -fdepfile-entry=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json -fcompatibility-qualified-id-block-type-checking -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.4a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -tune-cpu apple-m5 -gkey-instructions -debug-info-kind=standalone -dwarf-version=5 -debugger-tuning=lldb -gsimple-template-names=simple -debug-forward-template-params -fdebug-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB -target-linker-version 27106.1 -v -fcoverage-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-mLrzYB -resource-dir /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23 -dependency-file CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -D __AFL_COMPILER=1 -D FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION=1 -D "__AFL_COVERAGE()=int __afl_selective_coverage __attribute__ ((weak)) = 1]
+        ignore line: [void __afl_coverage_discard()]
+        ignore line: [void __afl_coverage_skip()]
+        ignore line: [void __afl_coverage_on()]
+        ignore line: [void __afl_coverage_off()]
+        ignore line: [" -D "__AFL_COVERAGE_START_OFF()=int __afl_selective_coverage_start_off = 1]
+        ignore line: [" -D __AFL_COVERAGE_ON()=__afl_coverage_on() -D __AFL_COVERAGE_OFF()=__afl_coverage_off() -D __AFL_COVERAGE_DISCARD()=__afl_coverage_discard() -D __AFL_COVERAGE_SKIP()=__afl_coverage_skip() -D __AFL_HAVE_MANUAL_CONTROL=1 -D "__AFL_FUZZ_INIT()=int __afl_sharedmem_fuzzing = 1]
+        ignore line: [extern __attribute__((visibility(\\"default\\"))) unsigned int *__afl_fuzz_len]
+        ignore line: [extern __attribute__((visibility(\\"default\\"))) unsigned char *__afl_fuzz_ptr]
+        ignore line: [unsigned char __afl_fuzz_alt[1048576]]
+        ignore line: [unsigned char *__afl_fuzz_alt_ptr = __afl_fuzz_alt]
+        ignore line: [" -D "__AFL_FUZZ_TESTCASE_BUF=(__afl_fuzz_ptr ? __afl_fuzz_ptr : __afl_fuzz_alt_ptr)" -D "__AFL_FUZZ_TESTCASE_LEN=(__afl_fuzz_ptr ? *__afl_fuzz_len : (*__afl_fuzz_len = read(0  __afl_fuzz_alt_ptr  1048576)) == 0xffffffff ? 0 : *__afl_fuzz_len)" -D "__AFL_LOOP(_A)=({ static volatile const char *_B __attribute__((used unused))]
+        ignore line: [  _B = (const char*)\\"##SIG_AFL_PERSISTENT##\\"]
+        ignore line: [ extern __attribute__((visibility(\\"default\\"))) int __afl_connected]
+        ignore line: [__attribute__((visibility(\\"default\\"))) int _L(unsigned int) __asm__(\\"___afl_persistent_loop\\")]
+        ignore line: [ _L(__afl_connected ? _A : 1)]
+        ignore line: [ })" -D "__AFL_INIT()=do { static volatile const char *_A __attribute__((used unused))]
+        ignore line: [  _A = (const char*)\\"##SIG_AFL_DEFER_FORKSRV##\\"]
+        ignore line: [ __attribute__((visibility(\\"default\\"))) void _I(void) __asm__(\\"___afl_manual_init\\")]
+        ignore line: [ _I()]
+        ignore line: [ } while (0)" -internal-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include -internal-isystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include -internal-externc-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks -Wno-unused-command-line-argument -ferror-limit 19 -funroll-loops -stack-protector 1 -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fmax-type-align=16 -vectorize-loops -vectorize-slp -fpass-plugin=/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/SanitizerCoveragePCGUARD.so -fdwarf2-cfi-asm -o CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -x c /opt/homebrew/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [clang -cc1 version 23.1.5 based upon LLVM 23.1.5 default target arm64-apple-darwin25.6.0]
+        ignore line: [ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include"]
+        ignore line: [ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include]
+        ignore line: [ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+        ignore line: [ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks (framework directory)]
+        ignore line: [ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks (framework directory)]
+        ignore line: [End of search list.]
+        ignore line: [[2/2] : && /opt/homebrew/bin/afl-clang-fast -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl -search_paths_first -Wl -headerpad_max_install_names -v -Wl -v CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o -o cmTC_0e898   && :]
+        ignore line: [Homebrew clang version 23.1.5]
+        ignore line: [Target: arm64-apple-darwin25.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin]
+        ignore line: [Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang]
+        ignore line: [User configuration file directory: /Users/myangupta/.config/clang]
+        link line: [ "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_0e898 -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+          arg [/usr/bin/ld] ==> ignore
+          arg [-demangle] ==> ignore
+          arg [-lto_library] ==> ignore, skip following value
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib] ==> skip value of -lto_library
+          arg [-dynamic] ==> ignore
+          arg [-arch] ==> ignore
+          arg [arm64] ==> ignore
+          arg [-platform_version] ==> ignore
+          arg [macos] ==> ignore
+          arg [26.6.0] ==> ignore
+          arg [27.2] ==> ignore
+          arg [-syslibroot] ==> ignore
+          arg [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk] ==> ignore
+          arg [-mllvm] ==> ignore
+          arg [-enable-linkonceodr-outlining] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_0e898] ==> ignore
+          arg [-search_paths_first] ==> ignore
+          arg [-headerpad_max_install_names] ==> ignore
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_0e898.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o] ==> obj [/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o]
+          arg [-U] ==> ignore
+          arg [___asan_region_is_poisoned] ==> ignore
+          arg [-lSystem] ==> lib [System]
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a] ==> lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        linker tool for 'C': /usr/bin/ld
+        Library search paths: [;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        Framework search paths: [;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        remove lib [System]
+        remove lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        collapse obj [/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o] ==> [/opt/homebrew/Cellar/afl++/5.03c/lib/afl/afl-compiler-rt.o]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        collapse framework dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        implicit libs: []
+        implicit objs: [/opt/homebrew/Cellar/afl++/5.03c/lib/afl/afl-compiler-rt.o]
+        implicit dirs: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        implicit fwks: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the C compiler's linker: "/usr/bin/ld" "-v"
+      @(#)PROGRAM:ld PROJECT:ld-27106.1
+      BUILD 19:06:34 Oct 19 2026
+      configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+      LTO support using: LLVM version 21.0.0 (static support for 30, runtime is 30)
+      TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_9feca
+        [1/2] /opt/homebrew/bin/afl-clang-fast++   -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6   -v -Wl,-v -MD -MT CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Homebrew clang version 23.1.5
+        Target: arm64-apple-darwin25.6.0
+        Thread model: posix
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+        Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang
+        User configuration file directory: /Users/myangupta/.config/clang
+         (in-process)
+         "/opt/homebrew/Cellar/llvm/23.1.5_1/bin/clang-23" -cc1 -triple arm64-apple-macosx26.6.0 -O3 -Wundef-prefix=TARGET_OS_ -Werror=undef-prefix -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf-no-reserve -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fobjc-msgsend-class-selector-stubs -target-sdk-version=27.2 -fdepfile-entry=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json -fcompatibility-qualified-id-block-type-checking -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.4a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -tune-cpu apple-m5 -gkey-instructions -debug-info-kind=standalone -dwarf-version=5 -debugger-tuning=lldb -gsimple-template-names=simple -debug-forward-template-params -fdebug-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR -target-linker-version 27106.1 -v -fcoverage-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR -resource-dir /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23 -dependency-file CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -D __AFL_COMPILER=1 -D FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION=1 -D "__AFL_COVERAGE()=int __afl_selective_coverage __attribute__ ((weak)) = 1;extern \\"C\\" void __afl_coverage_discard();extern \\"C\\" void __afl_coverage_skip();extern \\"C\\" void __afl_coverage_on();extern \\"C\\" void __afl_coverage_off();" -D "__AFL_COVERAGE_START_OFF()=int __afl_selective_coverage_start_off = 1;" -D __AFL_COVERAGE_ON()=__afl_coverage_on() -D __AFL_COVERAGE_OFF()=__afl_coverage_off() -D __AFL_COVERAGE_DISCARD()=__afl_coverage_discard() -D __AFL_COVERAGE_SKIP()=__afl_coverage_skip() -D __AFL_HAVE_MANUAL_CONTROL=1 -D "__AFL_FUZZ_INIT()=int __afl_sharedmem_fuzzing = 1;extern __attribute__((visibility(\\"default\\"))) unsigned int *__afl_fuzz_len;extern __attribute__((visibility(\\"default\\"))) unsigned char *__afl_fuzz_ptr;unsigned char __afl_fuzz_alt[1048576];unsigned char *__afl_fuzz_alt_ptr = __afl_fuzz_alt;" -D "__AFL_FUZZ_TESTCASE_BUF=(__afl_fuzz_ptr ? __afl_fuzz_ptr : __afl_fuzz_alt_ptr)" -D "__AFL_FUZZ_TESTCASE_LEN=(__afl_fuzz_ptr ? *__afl_fuzz_len : (*__afl_fuzz_len = read(0, __afl_fuzz_alt_ptr, 1048576)) == 0xffffffff ? 0 : *__afl_fuzz_len)" -D "__AFL_LOOP(_A)=({ static volatile const char *_B __attribute__((used,unused));  _B = (const char*)\\"##SIG_AFL_PERSISTENT##\\"; extern __attribute__((visibility(\\"default\\"))) int __afl_connected;__attribute__((visibility(\\"default\\"))) int _L(unsigned int) __asm__(\\"___afl_persistent_loop\\"); _L(__afl_connected ? _A : 1); })" -D "__AFL_INIT()=do { static volatile const char *_A __attribute__((used,unused));  _A = (const char*)\\"##SIG_AFL_DEFER_FORKSRV##\\"; __attribute__((visibility(\\"default\\"))) void _I(void) __asm__(\\"___afl_manual_init\\"); _I(); } while (0)" -internal-isystem /opt/homebrew/Cellar/llvm/23.1.5_1/bin/../include/c++/v1 -internal-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include -internal-isystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include -internal-externc-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks -Wno-unused-command-line-argument -fdeprecated-macro -ferror-limit 19 -funroll-loops -stack-protector 1 -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -vectorize-loops -vectorize-slp -fpass-plugin=/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/SanitizerCoveragePCGUARD.so -fdwarf2-cfi-asm -o CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        clang -cc1 version 23.1.5 based upon LLVM 23.1.5 default target arm64-apple-darwin25.6.0
+        ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include"
+        ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/homebrew/Cellar/llvm/23.1.5_1/bin/../include/c++/v1
+         /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include
+         /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include
+         /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks (framework directory)
+         /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks (framework directory)
+        End of search list.
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast++ -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -v -Wl,-v CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_9feca   && :
+        Homebrew clang version 23.1.5
+        Target: arm64-apple-darwin25.6.0
+        Thread model: posix
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+        Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang
+        User configuration file directory: /Users/myangupta/.config/clang
+         "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_9feca -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -rpath /opt/homebrew/opt/llvm/lib /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lc++ -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a
+        @(#)PROGRAM:ld PROJECT:ld-27106.1
+        BUILD 19:06:34 Oct 19 2026
+        configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+        LTO support using: LLVM version 23.1.5 (static support for 30, runtime is 30)
+        TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+        Library search paths:
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift
+        Framework search paths:
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:113 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Effective list of requested architectures (possibly empty)  : ""
+      Effective list of architectures found in the ABI info binary: "arm64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/homebrew/Cellar/llvm/23.1.5_1/bin/../include/c++/v1]
+          add: [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include]
+          add: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+        end of search list found
+        collapse include dir [/opt/homebrew/Cellar/llvm/23.1.5_1/bin/../include/c++/v1] ==> [/opt/homebrew/Cellar/llvm/23.1.5_1/include/c++/v1]
+        collapse include dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include] ==> [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include]
+        collapse include dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+        implicit include dirs: [/opt/homebrew/Cellar/llvm/23.1.5_1/include/c++/v1;/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR']
+        ignore line: []
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_9feca]
+        ignore line: [[1/2] /opt/homebrew/bin/afl-clang-fast++   -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6   -v -Wl -v -MD -MT CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Homebrew clang version 23.1.5]
+        ignore line: [Target: arm64-apple-darwin25.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin]
+        ignore line: [Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang]
+        ignore line: [User configuration file directory: /Users/myangupta/.config/clang]
+        ignore line: [ (in-process)]
+        ignore line: [ "/opt/homebrew/Cellar/llvm/23.1.5_1/bin/clang-23" -cc1 -triple arm64-apple-macosx26.6.0 -O3 -Wundef-prefix=TARGET_OS_ -Werror=undef-prefix -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf-no-reserve -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fobjc-msgsend-class-selector-stubs -target-sdk-version=27.2 -fdepfile-entry=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/SDKSettings.json -fcompatibility-qualified-id-block-type-checking -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.4a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -tune-cpu apple-m5 -gkey-instructions -debug-info-kind=standalone -dwarf-version=5 -debugger-tuning=lldb -gsimple-template-names=simple -debug-forward-template-params -fdebug-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR -target-linker-version 27106.1 -v -fcoverage-compilation-dir=/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-oodthR -resource-dir /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23 -dependency-file CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -D __AFL_COMPILER=1 -D FUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION=1 -D "__AFL_COVERAGE()=int __afl_selective_coverage __attribute__ ((weak)) = 1]
+        ignore line: [extern \\"C\\" void __afl_coverage_discard()]
+        ignore line: [extern \\"C\\" void __afl_coverage_skip()]
+        ignore line: [extern \\"C\\" void __afl_coverage_on()]
+        ignore line: [extern \\"C\\" void __afl_coverage_off()]
+        ignore line: [" -D "__AFL_COVERAGE_START_OFF()=int __afl_selective_coverage_start_off = 1]
+        ignore line: [" -D __AFL_COVERAGE_ON()=__afl_coverage_on() -D __AFL_COVERAGE_OFF()=__afl_coverage_off() -D __AFL_COVERAGE_DISCARD()=__afl_coverage_discard() -D __AFL_COVERAGE_SKIP()=__afl_coverage_skip() -D __AFL_HAVE_MANUAL_CONTROL=1 -D "__AFL_FUZZ_INIT()=int __afl_sharedmem_fuzzing = 1]
+        ignore line: [extern __attribute__((visibility(\\"default\\"))) unsigned int *__afl_fuzz_len]
+        ignore line: [extern __attribute__((visibility(\\"default\\"))) unsigned char *__afl_fuzz_ptr]
+        ignore line: [unsigned char __afl_fuzz_alt[1048576]]
+        ignore line: [unsigned char *__afl_fuzz_alt_ptr = __afl_fuzz_alt]
+        ignore line: [" -D "__AFL_FUZZ_TESTCASE_BUF=(__afl_fuzz_ptr ? __afl_fuzz_ptr : __afl_fuzz_alt_ptr)" -D "__AFL_FUZZ_TESTCASE_LEN=(__afl_fuzz_ptr ? *__afl_fuzz_len : (*__afl_fuzz_len = read(0  __afl_fuzz_alt_ptr  1048576)) == 0xffffffff ? 0 : *__afl_fuzz_len)" -D "__AFL_LOOP(_A)=({ static volatile const char *_B __attribute__((used unused))]
+        ignore line: [  _B = (const char*)\\"##SIG_AFL_PERSISTENT##\\"]
+        ignore line: [ extern __attribute__((visibility(\\"default\\"))) int __afl_connected]
+        ignore line: [__attribute__((visibility(\\"default\\"))) int _L(unsigned int) __asm__(\\"___afl_persistent_loop\\")]
+        ignore line: [ _L(__afl_connected ? _A : 1)]
+        ignore line: [ })" -D "__AFL_INIT()=do { static volatile const char *_A __attribute__((used unused))]
+        ignore line: [  _A = (const char*)\\"##SIG_AFL_DEFER_FORKSRV##\\"]
+        ignore line: [ __attribute__((visibility(\\"default\\"))) void _I(void) __asm__(\\"___afl_manual_init\\")]
+        ignore line: [ _I()]
+        ignore line: [ } while (0)" -internal-isystem /opt/homebrew/Cellar/llvm/23.1.5_1/bin/../include/c++/v1 -internal-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include -internal-isystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include -internal-externc-isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks -internal-iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks -Wno-unused-command-line-argument -fdeprecated-macro -ferror-limit 19 -funroll-loops -stack-protector 1 -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -vectorize-loops -vectorize-slp -fpass-plugin=/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/SanitizerCoveragePCGUARD.so -fdwarf2-cfi-asm -o CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang -cc1 version 23.1.5 based upon LLVM 23.1.5 default target arm64-apple-darwin25.6.0]
+        ignore line: [ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/local/include"]
+        ignore line: [ignoring nonexistent directory "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/Library/Frameworks"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/homebrew/Cellar/llvm/23.1.5_1/bin/../include/c++/v1]
+        ignore line: [ /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/include]
+        ignore line: [ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/include]
+        ignore line: [ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks (framework directory)]
+        ignore line: [ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/SubFrameworks (framework directory)]
+        ignore line: [End of search list.]
+        ignore line: [[2/2] : && /opt/homebrew/bin/afl-clang-fast++ -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl -search_paths_first -Wl -headerpad_max_install_names -v -Wl -v CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_9feca   && :]
+        ignore line: [Homebrew clang version 23.1.5]
+        ignore line: [Target: arm64-apple-darwin25.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin]
+        ignore line: [Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang]
+        ignore line: [User configuration file directory: /Users/myangupta/.config/clang]
+        link line: [ "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_9feca -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o -rpath /opt/homebrew/opt/llvm/lib /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lc++ -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+          arg [/usr/bin/ld] ==> ignore
+          arg [-demangle] ==> ignore
+          arg [-lto_library] ==> ignore, skip following value
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib] ==> skip value of -lto_library
+          arg [-dynamic] ==> ignore
+          arg [-arch] ==> ignore
+          arg [arm64] ==> ignore
+          arg [-platform_version] ==> ignore
+          arg [macos] ==> ignore
+          arg [26.6.0] ==> ignore
+          arg [27.2] ==> ignore
+          arg [-syslibroot] ==> ignore
+          arg [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk] ==> ignore
+          arg [-mllvm] ==> ignore
+          arg [-enable-linkonceodr-outlining] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_9feca] ==> ignore
+          arg [-search_paths_first] ==> ignore
+          arg [-headerpad_max_install_names] ==> ignore
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_9feca.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/opt/homebrew/opt/llvm/lib] ==> ignore
+          arg [/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o] ==> obj [/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o]
+          arg [-U] ==> ignore
+          arg [___asan_region_is_poisoned] ==> ignore
+          arg [-lc++] ==> lib [c++]
+          arg [-lSystem] ==> lib [System]
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a] ==> lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        linker tool for 'CXX': /usr/bin/ld
+        Library search paths: [;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        Framework search paths: [;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        remove lib [System]
+        remove lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        collapse obj [/opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o] ==> [/opt/homebrew/Cellar/afl++/5.03c/lib/afl/afl-compiler-rt.o]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        collapse framework dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        implicit libs: [c++]
+        implicit objs: [/opt/homebrew/Cellar/afl++/5.03c/lib/afl/afl-compiler-rt.o]
+        implicit dirs: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        implicit fwks: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the CXX compiler's linker: "/usr/bin/ld" "-v"
+      @(#)PROGRAM:ld PROJECT:ld-27106.1
+      BUILD 19:06:34 Oct 19 2026
+      configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+      LTO support using: LLVM version 21.0.0 (static support for 30, runtime is 30)
+      TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:1250 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "ggml/CMakeLists.txt:3 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" did not match "(GNU assembler)|(GCC)|(Free Software Foundation)":
+      Homebrew clang version 23.1.5
+      Target: arm64-apple-darwin25.6.0
+      Thread model: posix
+      InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+      Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:1250 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "ggml/CMakeLists.txt:3 (project)"
+    message: |
+      Checking whether the ASM compiler is AppleClang using "--version" did not match "(Apple (clang|LLVM) version)":
+      Homebrew clang version 23.1.5
+      Target: arm64-apple-darwin25.6.0
+      Thread model: posix
+      InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+      Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:1237 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "ggml/CMakeLists.txt:3 (project)"
+    message: |
+      Checking whether the ASM compiler is Clang using "--version" matched "(clang version)":
+      Homebrew clang version 23.1.5
+      Target: arm64-apple-darwin25.6.0
+      Thread model: posix
+      InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+      Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/FindThreads.cmake:97 (CHECK_C_SOURCE_COMPILES)"
+      - "/opt/homebrew/share/cmake/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "ggml/CMakeLists.txt:297 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-9hsncu"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-9hsncu"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-9hsncu'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_fd5e7
+        [1/2] /opt/homebrew/bin/afl-clang-fast -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_fd5e7.dir/src.c.o -MF CMakeFiles/cmTC_fd5e7.dir/src.c.o.d -o CMakeFiles/cmTC_fd5e7.dir/src.c.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-9hsncu/src.c
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_fd5e7.dir/src.c.o -o cmTC_fd5e7   && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:252 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:522 (_OPENMP_GET_FLAGS)"
+      - "ggml/src/CMakeLists.txt:340 (find_package)"
+    description: "Detecting C OpenMP compiler info"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-hpKgqT"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-hpKgqT"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "OpenMP_COMPILE_RESULT_C_fopenmplibomp"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-hpKgqT'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_1b36c
+        [1/2] /opt/homebrew/bin/afl-clang-fast   -fopenmp=libomp -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o -MF CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o.d -o CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-hpKgqT/OpenMPTryFlag.c
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast -fopenmp=libomp -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -v -Wl,-v CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o -o cmTC_1b36c   && :
+        Homebrew clang version 23.1.5
+        Target: arm64-apple-darwin25.6.0
+        Thread model: posix
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+        Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang
+        User configuration file directory: /Users/myangupta/.config/clang
+         "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_1b36c -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lomp -L/opt/homebrew/Cellar/llvm/23.1.5_1/lib -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a
+        @(#)PROGRAM:ld PROJECT:ld-27106.1
+        BUILD 19:06:34 Oct 19 2026
+        configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+        LTO support using: LLVM version 23.1.5 (static support for 30, runtime is 30)
+        TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+        Library search paths:
+        	/opt/homebrew/Cellar/llvm/23.1.5_1/lib
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift
+        Framework search paths:
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:296 (message)"
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:522 (_OPENMP_GET_FLAGS)"
+      - "ggml/src/CMakeLists.txt:340 (find_package)"
+    message: |
+      Parsed C OpenMP implicit link information from above output:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-hpKgqT']
+        ignore line: []
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_1b36c]
+        ignore line: [[1/2] /opt/homebrew/bin/afl-clang-fast   -fopenmp=libomp -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o -MF CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o.d -o CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-hpKgqT/OpenMPTryFlag.c]
+        ignore line: [[2/2] : && /opt/homebrew/bin/afl-clang-fast -fopenmp=libomp -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl -search_paths_first -Wl -headerpad_max_install_names -v -Wl -v CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o -o cmTC_1b36c   && :]
+        ignore line: [Homebrew clang version 23.1.5]
+        ignore line: [Target: arm64-apple-darwin25.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin]
+        ignore line: [Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang]
+        ignore line: [User configuration file directory: /Users/myangupta/.config/clang]
+        link line: [ "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_1b36c -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lomp -L/opt/homebrew/Cellar/llvm/23.1.5_1/lib -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+          arg [/usr/bin/ld] ==> ignore
+          arg [-demangle] ==> ignore
+          arg [-lto_library] ==> ignore, skip following value
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib] ==> skip value of -lto_library
+          arg [-dynamic] ==> ignore
+          arg [-arch] ==> ignore
+          arg [arm64] ==> ignore
+          arg [-platform_version] ==> ignore
+          arg [macos] ==> ignore
+          arg [26.6.0] ==> ignore
+          arg [27.2] ==> ignore
+          arg [-syslibroot] ==> ignore
+          arg [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk] ==> ignore
+          arg [-mllvm] ==> ignore
+          arg [-enable-linkonceodr-outlining] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_1b36c] ==> ignore
+          arg [-search_paths_first] ==> ignore
+          arg [-headerpad_max_install_names] ==> ignore
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_1b36c.dir/OpenMPTryFlag.c.o] ==> ignore
+          arg [-U] ==> ignore
+          arg [___asan_region_is_poisoned] ==> ignore
+          arg [-lomp] ==> lib [omp]
+          arg [-L/opt/homebrew/Cellar/llvm/23.1.5_1/lib] ==> dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib]
+          arg [-lSystem] ==> lib [System]
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a] ==> lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        Library search paths: [;/opt/homebrew/Cellar/llvm/23.1.5_1/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        Framework search paths: [;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        remove lib [System]
+        remove lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        collapse library dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib] ==> [/opt/homebrew/Cellar/llvm/23.1.5_1/lib]
+        collapse library dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib] ==> [/opt/homebrew/Cellar/llvm/23.1.5_1/lib]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        collapse framework dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        implicit libs: [omp]
+        implicit objs: []
+        implicit dirs: [/opt/homebrew/Cellar/llvm/23.1.5_1/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        implicit fwks: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:252 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:522 (_OPENMP_GET_FLAGS)"
+      - "ggml/src/CMakeLists.txt:340 (find_package)"
+    description: "Detecting CXX OpenMP compiler info"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-iY87ua"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-iY87ua"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "OpenMP_COMPILE_RESULT_CXX_fopenmplibomp"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-iY87ua'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_e7c0a
+        [1/2] /opt/homebrew/bin/afl-clang-fast++   -fopenmp=libomp -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -MF CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o.d -o CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-iY87ua/OpenMPTryFlag.cpp
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast++ -fopenmp=libomp -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -v -Wl,-v CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -o cmTC_e7c0a   && :
+        Homebrew clang version 23.1.5
+        Target: arm64-apple-darwin25.6.0
+        Thread model: posix
+        InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin
+        Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg
+        System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang
+        User configuration file directory: /Users/myangupta/.config/clang
+         "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_e7c0a -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -rpath /opt/homebrew/opt/llvm/lib /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lomp -L/opt/homebrew/Cellar/llvm/23.1.5_1/lib -lc++ -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a
+        @(#)PROGRAM:ld PROJECT:ld-27106.1
+        BUILD 19:06:34 Oct 19 2026
+        configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+        LTO support using: LLVM version 23.1.5 (static support for 30, runtime is 30)
+        TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+        Library search paths:
+        	/opt/homebrew/Cellar/llvm/23.1.5_1/lib
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift
+        Framework search paths:
+        	/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:296 (message)"
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:522 (_OPENMP_GET_FLAGS)"
+      - "ggml/src/CMakeLists.txt:340 (find_package)"
+    message: |
+      Parsed CXX OpenMP implicit link information from above output:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-iY87ua']
+        ignore line: []
+        ignore line: [Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_e7c0a]
+        ignore line: [[1/2] /opt/homebrew/bin/afl-clang-fast++   -fopenmp=libomp -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -MF CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o.d -o CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-iY87ua/OpenMPTryFlag.cpp]
+        ignore line: [[2/2] : && /opt/homebrew/bin/afl-clang-fast++ -fopenmp=libomp -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl -search_paths_first -Wl -headerpad_max_install_names -v -Wl -v CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -o cmTC_e7c0a   && :]
+        ignore line: [Homebrew clang version 23.1.5]
+        ignore line: [Target: arm64-apple-darwin25.6.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /opt/homebrew/Cellar/llvm/23.1.5_1/bin]
+        ignore line: [Configuration file: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang/arm64-apple-darwin25.cfg]
+        ignore line: [System configuration file directory: /opt/homebrew/Cellar/llvm/23.1.5_1/etc/clang]
+        ignore line: [User configuration file directory: /Users/myangupta/.config/clang]
+        link line: [ "/usr/bin/ld" -demangle -lto_library /opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 26.6.0 27.2 -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_e7c0a -search_paths_first -headerpad_max_install_names -v CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o -rpath /opt/homebrew/opt/llvm/lib /opt/homebrew/Cellar/afl++/5.03c/libexec/../lib/afl/afl-compiler-rt.o -U ___asan_region_is_poisoned -lomp -L/opt/homebrew/Cellar/llvm/23.1.5_1/lib -lc++ -lSystem /opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+          arg [/usr/bin/ld] ==> ignore
+          arg [-demangle] ==> ignore
+          arg [-lto_library] ==> ignore, skip following value
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/libLTO.dylib] ==> skip value of -lto_library
+          arg [-dynamic] ==> ignore
+          arg [-arch] ==> ignore
+          arg [arm64] ==> ignore
+          arg [-platform_version] ==> ignore
+          arg [macos] ==> ignore
+          arg [26.6.0] ==> ignore
+          arg [27.2] ==> ignore
+          arg [-syslibroot] ==> ignore
+          arg [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk] ==> ignore
+          arg [-mllvm] ==> ignore
+          arg [-enable-linkonceodr-outlining] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_e7c0a] ==> ignore
+          arg [-search_paths_first] ==> ignore
+          arg [-headerpad_max_install_names] ==> ignore
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_e7c0a.dir/OpenMPTryFlag.cpp.o] ==> ignore
+          arg [-rpath] ==> ignore
+          arg [/opt/homebrew/opt/llvm/lib] ==> ignore
+          arg [-U] ==> ignore
+          arg [___asan_region_is_poisoned] ==> ignore
+          arg [-lomp] ==> lib [omp]
+          arg [-L/opt/homebrew/Cellar/llvm/23.1.5_1/lib] ==> dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib]
+          arg [-lc++] ==> lib [c++]
+          arg [-lSystem] ==> lib [System]
+          arg [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a] ==> lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        Library search paths: [;/opt/homebrew/Cellar/llvm/23.1.5_1/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        Framework search paths: [;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        remove lib [System]
+        remove lib [/opt/homebrew/Cellar/llvm/23.1.5_1/lib/clang/23/lib/darwin/libclang_rt.osx.a]
+        collapse library dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib] ==> [/opt/homebrew/Cellar/llvm/23.1.5_1/lib]
+        collapse library dir [/opt/homebrew/Cellar/llvm/23.1.5_1/lib] ==> [/opt/homebrew/Cellar/llvm/23.1.5_1/lib]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib]
+        collapse library dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        collapse framework dir [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks] ==> [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+        implicit libs: [omp;c++]
+        implicit objs: []
+        implicit dirs: [/opt/homebrew/Cellar/llvm/23.1.5_1/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib;/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/usr/lib/swift]
+        implicit fwks: [/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:456 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:596 (_OPENMP_GET_SPEC_DATE)"
+      - "ggml/src/CMakeLists.txt:340 (find_package)"
+    description: "Detecting C OpenMP version"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-Ubycfs"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-Ubycfs"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "OpenMP_SPECTEST_C_"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-Ubycfs'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_37cf5
+        [1/2] /opt/homebrew/bin/afl-clang-fast   -fopenmp=libomp -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_37cf5.dir/OpenMPCheckVersion.c.o -MF CMakeFiles/cmTC_37cf5.dir/OpenMPCheckVersion.c.o.d -o CMakeFiles/cmTC_37cf5.dir/OpenMPCheckVersion.c.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-Ubycfs/OpenMPCheckVersion.c
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast -fopenmp=libomp -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_37cf5.dir/OpenMPCheckVersion.c.o -o cmTC_37cf5   && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:456 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/FindOpenMP.cmake:596 (_OPENMP_GET_SPEC_DATE)"
+      - "ggml/src/CMakeLists.txt:340 (find_package)"
+    description: "Detecting CXX OpenMP version"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bHMuCI"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bHMuCI"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "OpenMP_SPECTEST_CXX_"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bHMuCI'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_3d93e
+        [1/2] /opt/homebrew/bin/afl-clang-fast++   -fopenmp=libomp -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_3d93e.dir/OpenMPCheckVersion.cpp.o -MF CMakeFiles/cmTC_3d93e.dir/OpenMPCheckVersion.cpp.o.d -o CMakeFiles/cmTC_3d93e.dir/OpenMPCheckVersion.cpp.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bHMuCI/OpenMPCheckVersion.cpp
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast++ -fopenmp=libomp -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_3d93e.dir/OpenMPCheckVersion.cpp.o -o cmTC_3d93e   && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXCompilerFlag.cmake:55 (cmake_check_compiler_flag)"
+      - "ggml/src/ggml-cpu/CMakeLists.txt:121 (check_cxx_compiler_flag)"
+      - "ggml/src/CMakeLists.txt:596 (ggml_add_cpu_backend_variant_impl)"
+    checks:
+      - "Performing Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bQRpBy"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bQRpBy"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bQRpBy'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_688b2
+        [1/2] /opt/homebrew/bin/afl-clang-fast++ -DGGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6   -mfp16-format=ieee -MD -MT CMakeFiles/cmTC_688b2.dir/src.cxx.o -MF CMakeFiles/cmTC_688b2.dir/src.cxx.o.d -o CMakeFiles/cmTC_688b2.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bQRpBy/src.cxx
+        FAILED: CMakeFiles/cmTC_688b2.dir/src.cxx.o 
+        /opt/homebrew/bin/afl-clang-fast++ -DGGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6   -mfp16-format=ieee -MD -MT CMakeFiles/cmTC_688b2.dir/src.cxx.o -MF CMakeFiles/cmTC_688b2.dir/src.cxx.o.d -o CMakeFiles/cmTC_688b2.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-bQRpBy/src.cxx
+        clang++: error: unknown argument: '-mfp16-format=ieee'
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "ggml/src/ggml-cpu/CMakeLists.txt:269 (check_cxx_source_compiles)"
+      - "ggml/src/CMakeLists.txt:596 (ggml_add_cpu_backend_variant_impl)"
+    checks:
+      - "Performing Test HAVE_DOTPROD"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-AQCMMq"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-AQCMMq"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "HAVE_DOTPROD"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-AQCMMq'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_ee19f
+        [1/2] /opt/homebrew/bin/afl-clang-fast++ -DHAVE_DOTPROD  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_ee19f.dir/src.cxx.o -MF CMakeFiles/cmTC_ee19f.dir/src.cxx.o.d -o CMakeFiles/cmTC_ee19f.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-AQCMMq/src.cxx
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast++ -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_ee19f.dir/src.cxx.o -o cmTC_ee19f   && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "ggml/src/ggml-cpu/CMakeLists.txt:269 (check_cxx_source_compiles)"
+      - "ggml/src/CMakeLists.txt:596 (ggml_add_cpu_backend_variant_impl)"
+    checks:
+      - "Performing Test HAVE_SVE"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-15wmba"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-15wmba"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "HAVE_SVE"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-15wmba'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_63f55
+        [1/2] /opt/homebrew/bin/afl-clang-fast++ -DHAVE_SVE  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_63f55.dir/src.cxx.o -MF CMakeFiles/cmTC_63f55.dir/src.cxx.o.d -o CMakeFiles/cmTC_63f55.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-15wmba/src.cxx
+        FAILED: CMakeFiles/cmTC_63f55.dir/src.cxx.o 
+        /opt/homebrew/bin/afl-clang-fast++ -DHAVE_SVE  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_63f55.dir/src.cxx.o -MF CMakeFiles/cmTC_63f55.dir/src.cxx.o.d -o CMakeFiles/cmTC_63f55.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-15wmba/src.cxx
+        /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-15wmba/src.cxx:3:24: error: "Feature SVE is not defined"
+            3 |                     #  error "Feature SVE is not defined"
+              |                        ^
+        1 error generated.
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "ggml/src/ggml-cpu/CMakeLists.txt:269 (check_cxx_source_compiles)"
+      - "ggml/src/CMakeLists.txt:596 (ggml_add_cpu_backend_variant_impl)"
+    checks:
+      - "Performing Test HAVE_MATMUL_INT8"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-n9sWUf"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-n9sWUf"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "HAVE_MATMUL_INT8"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-n9sWUf'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_91c5b
+        [1/2] /opt/homebrew/bin/afl-clang-fast++ -DHAVE_MATMUL_INT8  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_91c5b.dir/src.cxx.o -MF CMakeFiles/cmTC_91c5b.dir/src.cxx.o.d -o CMakeFiles/cmTC_91c5b.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-n9sWUf/src.cxx
+        FAILED: CMakeFiles/cmTC_91c5b.dir/src.cxx.o 
+        /opt/homebrew/bin/afl-clang-fast++ -DHAVE_MATMUL_INT8  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_91c5b.dir/src.cxx.o -MF CMakeFiles/cmTC_91c5b.dir/src.cxx.o.d -o CMakeFiles/cmTC_91c5b.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-n9sWUf/src.cxx
+        /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-n9sWUf/src.cxx:3:24: error: "Feature MATMUL_INT8 is not defined"
+            3 |                     #  error "Feature MATMUL_INT8 is not defined"
+              |                        ^
+        1 error generated.
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "ggml/src/ggml-cpu/CMakeLists.txt:269 (check_cxx_source_compiles)"
+      - "ggml/src/CMakeLists.txt:596 (ggml_add_cpu_backend_variant_impl)"
+    checks:
+      - "Performing Test HAVE_FMA"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-I3QyGW"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-I3QyGW"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "HAVE_FMA"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-I3QyGW'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_1ca13
+        [1/2] /opt/homebrew/bin/afl-clang-fast++ -DHAVE_FMA  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_1ca13.dir/src.cxx.o -MF CMakeFiles/cmTC_1ca13.dir/src.cxx.o.d -o CMakeFiles/cmTC_1ca13.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-I3QyGW/src.cxx
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast++ -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_1ca13.dir/src.cxx.o -o cmTC_1ca13   && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "ggml/src/ggml-cpu/CMakeLists.txt:269 (check_cxx_source_compiles)"
+      - "ggml/src/CMakeLists.txt:596 (ggml_add_cpu_backend_variant_impl)"
+    checks:
+      - "Performing Test HAVE_FP16_VECTOR_ARITHMETIC"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-JZunCz"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-JZunCz"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "HAVE_FP16_VECTOR_ARITHMETIC"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-JZunCz'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_bc6e7
+        [1/2] /opt/homebrew/bin/afl-clang-fast++ -DHAVE_FP16_VECTOR_ARITHMETIC  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_bc6e7.dir/src.cxx.o -MF CMakeFiles/cmTC_bc6e7.dir/src.cxx.o.d -o CMakeFiles/cmTC_bc6e7.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-JZunCz/src.cxx
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast++ -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_bc6e7.dir/src.cxx.o -o cmTC_bc6e7   && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCXXSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "ggml/src/ggml-cpu/CMakeLists.txt:269 (check_cxx_source_compiles)"
+      - "ggml/src/CMakeLists.txt:596 (ggml_add_cpu_backend_variant_impl)"
+    checks:
+      - "Performing Test HAVE_SME"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-MYfPyw"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-MYfPyw"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "HAVE_SME"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-MYfPyw'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_abd18
+        [1/2] /opt/homebrew/bin/afl-clang-fast++ -DHAVE_SME  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_abd18.dir/src.cxx.o -MF CMakeFiles/cmTC_abd18.dir/src.cxx.o.d -o CMakeFiles/cmTC_abd18.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-MYfPyw/src.cxx
+        FAILED: CMakeFiles/cmTC_abd18.dir/src.cxx.o 
+        /opt/homebrew/bin/afl-clang-fast++ -DHAVE_SME  -std=gnu++17 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_abd18.dir/src.cxx.o -MF CMakeFiles/cmTC_abd18.dir/src.cxx.o.d -o CMakeFiles/cmTC_abd18.dir/src.cxx.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-MYfPyw/src.cxx
+        /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-MYfPyw/src.cxx:3:24: error: "Feature SME is not defined"
+            3 |                     #  error "Feature SME is not defined"
+              |                        ^
+        1 error generated.
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CheckFunctionExists.cmake:93 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/FindBLAS.cmake:379 (check_function_exists)"
+      - "/opt/homebrew/share/cmake/Modules/FindBLAS.cmake:1218 (check_blas_libraries)"
+      - "ggml/src/ggml-blas/CMakeLists.txt:9 (find_package)"
+    checks:
+      - "Looking for dgemm_"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-7d3Nsu"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-7d3Nsu"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/;/Users/myangupta/Documents/New project/tmp/llama.cpp/ggml/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+    buildResult:
+      variable: "BLAS_Accelerate_WORKS"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-7d3Nsu'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_9abb8
+        [1/2] /opt/homebrew/bin/afl-clang-fast  -F/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks -DCHECK_FUNCTION_EXISTS=dgemm_ -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -MD -MT CMakeFiles/cmTC_9abb8.dir/CheckFunctionExists.c.o -MF CMakeFiles/cmTC_9abb8.dir/CheckFunctionExists.c.o.d -o CMakeFiles/cmTC_9abb8.dir/CheckFunctionExists.c.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-7d3Nsu/CheckFunctionExists.c
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast -DCHECK_FUNCTION_EXISTS=dgemm_ -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_9abb8.dir/CheckFunctionExists.c.o -o cmTC_9abb8  -framework Accelerate && :
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCSourceCompiles.cmake:58 (cmake_check_source_compiles)"
+      - "vendor/cpp-httplib/CMakeLists.txt:134 (check_c_source_compiles)"
+    checks:
+      - "Performing Test OPENSSL_VERSION_SUPPORTED"
+    directories:
+      source: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-DSQGj4"
+      binary: "/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-DSQGj4"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/Users/myangupta/Documents/New project/tmp/llama.cpp/cmake/"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: "26.6"
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+      CMAKE_POSITION_INDEPENDENT_CODE: "ON"
+    buildResult:
+      variable: "OPENSSL_VERSION_SUPPORTED"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-DSQGj4'
+        
+        Run Build Command(s): /opt/homebrew/bin/ninja -v cmTC_77f42
+        [1/2] /opt/homebrew/bin/afl-clang-fast -DOPENSSL_VERSION_SUPPORTED -I/opt/homebrew/Cellar/openssl@4/4.1.1/include -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -fPIE -MD -MT CMakeFiles/cmTC_77f42.dir/src.c.o -MF CMakeFiles/cmTC_77f42.dir/src.c.o.d -o CMakeFiles/cmTC_77f42.dir/src.c.o -c /Users/myangupta/Downloads/CSCI5980-2/final/build/fuzz/CMakeFiles/CMakeScratch/TryCompile-DSQGj4/src.c
+        [2/2] : && /opt/homebrew/bin/afl-clang-fast -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -mmacosx-version-min=26.6 -Wl,-search_paths_first -Wl,-headerpad_max_install_names  CMakeFiles/cmTC_77f42.dir/src.c.o -o cmTC_77f42   && :
+        
+      exitCode: 0
+...

@@ -1,0 +1,6 @@
+{
+ "H03_q4_1_wrap_to_zero": {"tensors":[{"name":"a","ne":[4611686018427387904],"type":3,"offset":0}], "data_len":0},
+ "H03b_second_tensor":    {"tensors":[
+     {"name":"a","ne":[4611686018427387904],"type":3,"offset":0},
+     {"name":"b","ne":[64],"type":3,"offset":0}], "data_len":64}
+}

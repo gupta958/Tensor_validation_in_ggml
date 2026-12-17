@@ -1,0 +1,4 @@
+REQ-03 guard sound (pass => no overflow)    : PROVED (unsat)
+REQ-03 guard tight (reject => would overflow): PROVED (unsat)
+REQ-04 overflow-then-zero still rejects      : WITNESS (sat)
+     prefix=2 * ne=9223372036854775807 rejected at this step; a later ne=0 is never reached

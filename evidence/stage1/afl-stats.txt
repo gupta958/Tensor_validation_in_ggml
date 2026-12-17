@@ -1,0 +1,6 @@
+run_time          : 150
+execs_done        : 21750
+execs_per_sec     : 144.88
+stability         : 99.04%
+bitmap_cvg        : 1.19%
+saved_crashes     : 16

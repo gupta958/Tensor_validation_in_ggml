@@ -1,0 +1,3 @@
+# C loader test vs BEFORE (master): expect ACCEPTED -> FAIL (under-allocation bug)
+FAIL: loader ACCEPTED the overflow tensor (under-allocation bug, pre-fix)
+exit=1

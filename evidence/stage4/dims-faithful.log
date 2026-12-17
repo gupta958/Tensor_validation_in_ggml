@@ -1,0 +1,15 @@
+=== CBMC dims FAITHFUL (REQ-03): native --signed-overflow-check on cur*=ne[i], full 4-D loop ===
+Command: cbmc cbmc/dims_harness.c --signed-overflow-check --unwind 6 --unwinding-assertions --smt2 --z3
+Result: INCOMPLETE (solver did not terminate; killed after 02:27:17 wall, no verdict emitted).
+
+Cause: the obligation is the nonlinear symbolic 64-bit product-with-guard
+(cur *= ne[i] under divide-first guard INT64_MAX/ne < cur). Bit-precise engines
+do not scale on it: CBMC default SAT backend did not terminate, the Z3 backend
+(this run) did not terminate, and KLEE (stage3 dims-faithful) also timed out.
+
+Disposition (REQ-08): recorded as INCOMPLETE, NOT as a safety claim.
+Dimension-guard soundness+tightness (REQ-03) is DISCHARGED by Stage 2 Z3 Int-theory
+(evidence/stage2/req0304.log: REQ-03 UNSAT/PROVED, REQ-04 witness SAT), which
+reasons over the integers directly and avoids the bit-precise nonlinearity.
+The CBMC WEAKEN negative control DID terminate and correctly FAILED
+(evidence/stage4/dims-weaken.log), so the harness is non-vacuous (REQ-09).

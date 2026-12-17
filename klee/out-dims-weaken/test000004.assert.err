@@ -1,0 +1,7 @@
+Error: ASSERTION FAIL: p <= (unsigned __int128)INT64_MAX
+File: slices/gguf_dims_slice.c
+Line: 22
+assembly.ll line: 67
+State: 5
+Stack: 
+	#000000067 in main() at slices/gguf_dims_slice.c:22

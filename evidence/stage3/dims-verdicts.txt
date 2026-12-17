@@ -1,0 +1,2 @@
+faithful: Query timed out (fork) at line 22 - 3 completed, 1 partial path; property NOT established (timeout != safety)
+weaken  : ASSERTION FAIL at line 22 - KLEE detects unsafe multiply-first guard (REQ-09 control passes)

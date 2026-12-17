@@ -1,0 +1,13 @@
+# ninja log v6
+8	283	1796530060322153235	ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o	68c8815cc2d4b521
+9	422	1796530060322886207	ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o	1257897c26f1d5e1
+8	539	1796530060321946689	ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o	f3687e2e8996d572
+7	802	1796530060321629016	ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o	e7ca78e7d400de20
+9	897	1796530060323070169	ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o	483cd8749b686777
+8	996	1796530060322704829	ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o	93a850f70eb5def
+8	1012	1796530060322337197	ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o	107aa18641ebe75f
+8	1704	1796530060322523700	ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o	97297f3a80999f52
+9	1750	1796530060323259673	ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o	f7635e00e695037a
+1750	1811	1796530062064754885	bin/libggml-base.0.26.0.dylib	35ebdfac67fb3a4f
+1811	1825	1796530062125800756	bin/libggml-base.0.dylib	bf513d0f034c9b9e
+1811	1825	1796530062125800756	bin/libggml-base.dylib	bf513d0f034c9b9e

@@ -1,0 +1,7 @@
+Error: ASSERTION FAIL: (unsigned __int128)impl == oracle
+File: slices/gguf_bytesize_slice.c
+Line: 39
+assembly.ll line: 129
+State: 7
+Stack: 
+	#000000129 in main() at slices/gguf_bytesize_slice.c:39
